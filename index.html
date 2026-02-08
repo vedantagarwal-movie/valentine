@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 35px 28px;
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      max-width: 92%;
+      width: 360px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-start {
+      width: 180px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #ff3b6f;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.15s ease;
+    }
+
+    #yesBtn {
+      padding: 18px 52px;
+      font-size: 1.5rem;
+      background-color: #ff3b6f;
+      color: white;
+      left: 18%;
+      top: 20px;
+      box-shadow: 0 10px 20px rgba(255,59,111,0.45);
+    }
+
+    #noBtn {
+      padding: 10px 28px;
+      font-size: 1rem;
+      background-color: #dcdcdc;
+      color: #444;
+      right: 18%;
+      top: 90px;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+    }
+
+    .yes-text {
+      font-size: 3.2rem;
+      color: #ff3b6f;
+      animation: pop 0.5s ease;
+    }
+
+    .result img {
+      width: 240px;
+      margin-top: 18px;
+    }
+
+    .final-photo {
+      width: 260px;
+      margin-top: 22px;
+      border-radius: 18px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .share-btn {
+      margin-top: 20px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      background: #25D366;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.4); }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main">
+    <img class="cat-start" src="mua-kiss.gif" alt="Cute Cat" />
+    <h1 id="question"></h1>
+    <div class="buttons">
+      <button id="yesBtn">YES</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="container result" id="result">
+    <div class="yes-text">YEEEES!!! 💕</div>
+    <img src="minion-minions.gif" alt="Love Cat" />
+    <img class="final-photo" src="couple-photo.jpg" alt="Our Photo" />
+    <button class="share-btn" onclick="shareLink()">Share this ❤️</button>
+  </div>
+
+  <audio id="yesSound" src="yes.mp3"></audio>
+  <audio id="bgMusic" src="romantic.mp3" loop></audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const main = document.getElementById('main');
+    const result = document.getElementById('result');
+    const sound = document.getElementById('yesSound');
+    const music = document.getElementById('bgMusic');
+    const question = document.getElementById('question');
+
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || 'Sneha';
+    question.textContent = `${name}, will you be my Valentine? 💖`;
+
+    function moveNoButton() {
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 180 - 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      main.style.display = 'none';
+      result.style.display = 'block';
+      sound.play();
+      music.play();
+      document.documentElement.requestFullscreen?.();
+      startHearts();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.textContent = '❤️';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 300);
+    }
+
+    function shareLink() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Valentine ❤️',
+          text: 'Something cute for you 💕',
+          url: window.location.href
+        });
+      } else {
+        alert('Copy and share this link: ' + window.location.href);
+      }
+    }
+  </script>
+
+</body>
+</html>
